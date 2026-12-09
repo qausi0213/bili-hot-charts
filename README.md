@@ -13,7 +13,18 @@ Python 课程期末项目：一键抓取 B站综合热门榜，自动生成四�
   4. `bili_hot_overview.png` — 2×2 数据总览图
 - 自动探测系统中文点字体，图表中文不乱码
 
-## 快速开始
+## 快速开始（推荐：双击即用）
+
+**Windows 同学：直接双击项目里的 `run.bat`。**
+首次运行会自动创建虚拟环境并安装依赖（约 1 分钟），之后每次双击直接抓取并出图；
+双击 `test.bat` 可跑单元测试。图表生成在 `output/` 目录里。
+
+> 前提：电脑已安装 **Python 3.10+**（安装时勾选 Add to PATH）。
+> 没有 Python？去 https://www.python.org/downloads/ 下载安装。
+
+### 手动命令（可选）
+
+在项目文件夹的地址栏输入 `cmd` 回车打开终端，然后执行：
 
 ```bash
 # 1. 创建虚拟环境并安装依赖（需 Python 3.10+）
@@ -24,16 +35,21 @@ venv\Scripts\python.exe -m pip install -r requirements.txt
 venv\Scripts\python.exe main.py run
 
 # 其他命令
-venv\Scripts\python.exe main.py fetch   # 只抓数据并缓存
-venv\Scripts\python.exe main.py show    # 用缓存画图（可离线）
+venv\Scripts\python.exe main.py fetch        # 只抓数据并缓存
+venv\Scripts\python.exe main.py show         # 用缓存画图（可离线）
 venv\Scripts\python.exe tests\test_pure.py   # 跑单元测试
 ```
+
+> 注意：以上命令必须**在项目文件夹内**执行（终端当前目录应能看到 main.py，
+> 可用 `dir` 确认）。pip 下载慢可加清华镜像 `-i https://pypi.tuna.tsinghua.edu.cn/simple`。
 
 ## 项目结构
 
 ```
 bili-hot-charts/
 ├── main.py           # 命令行入口（fetch / show / run）
+├── run.bat           # Windows 双击一键运行（首次自动装依赖）
+├── test.bat          # Windows 双击跑单元测试
 ├── scraper.py        # 抓取 B站热门榜 API，解析与缓存
 ├── charts.py         # matplotlib 画图（四张图 + 中文字体探测）
 ├── tests/test_pure.py    # 不联网的纯逻辑单元测试
