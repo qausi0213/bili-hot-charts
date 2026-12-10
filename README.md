@@ -24,7 +24,12 @@ Python 课程期末项目：一键抓取 B站综合热门榜，自动生成四�
 
 ### 手动命令（可选）
 
-在项目文件夹的地址栏输入 `cmd` 回车打开终端，然后执行：
+**第 0 步（关键）：先把终端切到项目文件夹**，任选一种：
+
+- 在项目文件夹地址栏输入 `cmd` 回车，终端会自动定位到这里；
+- 或在终端里输入 `cd `（后面加一个空格），再把项目文件夹**拖进终端窗口**，路径会自动填上。
+
+确认成功：输入 `dir` 能看到 `main.py` 和 `requirements.txt`，再继续下面的命令。
 
 ```bash
 # 1. 创建虚拟环境并安装依赖（需 Python 3.10+）
@@ -40,8 +45,9 @@ venv\Scripts\python.exe main.py show         # 用缓存画图（可离线）
 venv\Scripts\python.exe tests\test_pure.py   # 跑单元测试
 ```
 
-> 注意：以上命令必须**在项目文件夹内**执行（终端当前目录应能看到 main.py，
-> 可用 `dir` 确认）。pip 下载慢可加清华镜像 `-i https://pypi.tuna.tsinghua.edu.cn/simple`。
+> 注意：以上命令必须在**项目文件夹内**执行，否则会报
+> `can't open file ... No such file or directory`（找不到文件）——
+> 那就是没做第 0 步。pip 下载慢可加清华镜像 `-i https://pypi.tuna.tsinghua.edu.cn/simple`。
 
 ## 项目结构
 
@@ -67,6 +73,8 @@ B站官方热门榜接口：`https://api.bilibili.com/x/web-interface/popular`�
 
 - **图表中文显示方框？** 程序会自动探测微软雅黑/黑体等系统字体；
   若系统精简字体缺失，可安装「微软雅黑」后重跑。
+- **报错 `No such file or directory` / 找不到 `requirements.txt`？**
+  终端当前不在项目文件夹里：先按「手动命令」里的第 0 步 `cd` 进项目文件夹再执行。
 - **抓取失败？** 接口偶发不稳定时 `run` 会自动改用本地缓存出图；
   删除 `output/bili_hot_cache.json` 并联网后重试即可。
 
